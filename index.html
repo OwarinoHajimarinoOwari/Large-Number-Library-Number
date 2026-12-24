@@ -508,10 +508,10 @@
       と定め、単射コード $\mathrm{id}: \Sigma_k \to \mathbb{Z}_{\ge 1}$ を、$\Sigma_0$ の第 $m$ 文字（$1 \le m \le 25$、すなわち $\mathrm{a}=1, \dots, \mathrm{v}=22, \text{空白}=23, \text{カンマ}=24, \text{ピリオド}=25$）に対して $m$、$\mathrm{Sum}_j$ に対して $26 + 2j$、$\mathrm{Or}_j$ に対して $27 + 2j$ として与える。
     </p>
     <p>
-      $\Sigma_k$ 上の有限空でない文字列 $w \in \Sigma_k^{\lt\omega} \setminus \{\varepsilon\}$ の文字数（$\Sigma_k$ の元としての列の長さ；$\mathrm{Sum}_j, \mathrm{Or}_j$ もそれぞれ長さ $1$ と数える）を $|w|$ と記す。これらの文字列のうち、ポーランド記法により以下の構文規則で一意に論理式へ解析できるものを、第 $k$ 期における<b>適格な本（論理式）</b>と呼ぶ（$\mathrm{k}$〜$\mathrm{v}$, 空白, カンマ, ピリオドの15文字を含む列や構文規則に反する列は不適格とする）：
+      $\Sigma_k$ 上の空でない有限文字列の集合を $\Sigma_k^+$ と記し、文字列 $w \in \Sigma_k^+$ の文字数（$\Sigma_k$ の元としての列の長さ；$\mathrm{Sum}_j, \mathrm{Or}_j$ もそれぞれ長さ $1$ と数える）を $|w|$ と記す。これらの文字列のうち、ポーランド記法により以下の構文規則で一意に論理式へ解析できるものを、第 $k$ 期における<b>適格な本（論理式）</b>と呼ぶ（$\mathrm{k}$〜$\mathrm{v}$, 空白, カンマ, ピリオドの15文字を含む列や構文規則に反する列は不適格とする）：
     </p>
     <ul>
-      <li><b>変数記号</b>：文字 $\mathrm{g}$ の直後に、$\mathrm{h}$ ($0$) と $\mathrm{i}$ ($1$) による先頭 $0$ を持たない正規2進表記（ただし $0$ は $\mathrm{h}$ のみ）が続き、$\mathrm{j}$ で終端する部分列を、変数 $x_i$（$i \in \omega$）とみなす。</li>
+      <li><b>変数記号</b>：文字 $\mathrm{g}$ の直後に、$\mathrm{h}$ ($0$) と $\mathrm{i}$ ($1$) による先頭 $0$ を持たない正規2進表記（ただし $0$ は $\mathrm{h}$ のみ）が続き、$\mathrm{j}$ で終端する部分列を、変数 $x_i$（$i \in \omega$）とみなす（例：$x_0 = \mathrm{ghj}$、$x_1 = \mathrm{gij}$、$x_2 = \mathrm{gihj}$）。</li>
       <li><b>項（Term）</b>：変数 $x_i$、または定数記号 $\mathrm{Sum}_j$（$0 \le j \lt k$）。</li>
       <li><b>論理式（Formula）</b>：
         <ul>
@@ -526,31 +526,31 @@
       </li>
     </ul>
     <p>
-      自由変数の集合 $\mathrm{FV}(\varphi) \subset \omega$ および構文木深さ $\mathrm{depth}(\varphi) \in \omega$ は通常通り構造帰納法で定める（$\mathrm{UnivSat}$ や $\mathrm{Oracle}_j$ の引数となる項の変数もすべて自由変数に含め、$\mathrm{depth}$ は原子論理式 $t_1 \in t_2$, $t_1 = t_2$, $\mathrm{UnivSat}(t_1, t_2, t_3)$, $\mathrm{Oracle}_j(t_1, t_2)$ に対して $0$、$\neg\varphi$ と $\exists x_i\,\varphi$ に対して $\mathrm{depth}(\varphi)+1$、$\varphi \land \psi$ に対して $\max(\mathrm{depth}(\varphi), \mathrm{depth}(\psi))+1$ とする）。また、正整数の有限列 $c \in (\mathbb{Z}_{\ge 1})^{\lt\omega}$ の各成分が $\mathrm{id}(\Sigma_k)$ に属し、$\mathrm{id}^{-1}$ により復号された文字列が第 $k$ 期の適格な論理式を表すとき、その論理式を $\psi_c^{(k)}$ と記す。
+      自由変数の集合 $\mathrm{FV}(\varphi) \subset \omega$ および構文木深さ $\mathrm{depth}(\varphi) \in \omega$ は通常通り構造帰納法で定める（$\mathrm{UnivSat}$ や $\mathrm{Oracle}_j$ の引数となる項の変数もすべて自由変数に含め、$\mathrm{depth}$ は原子論理式 $t_1 \in t_2$, $t_1 = t_2$, $\mathrm{UnivSat}(t_1, t_2, t_3)$, $\mathrm{Oracle}_j(t_1, t_2)$ に対して $0$、$\neg\varphi$ と $\exists x_i\,\varphi$ に対して $\mathrm{depth}(\varphi)+1$、$\varphi \land \psi$ に対して $\max(\mathrm{depth}(\varphi), \mathrm{depth}(\psi))+1$ とする）。また、正整数の空でない有限列 $c \in (\mathbb{Z}_{\ge 1})^+$ の各成分が $\mathrm{id}(\Sigma_k)$ に属し、$\mathrm{id}^{-1}$ により復号された文字列が第 $k$ 期の適格な論理式を表すとき、その論理式を $\psi_c^{(k)}$ と記す。
     </p>
 
     <h3 id="sec-2-3">2.3 司書による評価写像と一意指示（意味論）</h3>
     <p>
-      以下、順序対 $(x, y) := \{\{x\}, \{x, y\}\}$ による標準の集合論的関数表現を用い、有限列 $c \in (\mathbb{Z}_{\ge 1})^{\lt\omega}$ はある $m \in \omega$ を定義域とする関数 $c: m \to \mathbb{Z}_{\ge 1}$、有限部分関数 $s'$ は有限集合 $\mathrm{dom}(s') \subset \omega$ を定義域とする関数として扱う。
+      以下、順序対 $(x, y) := \{\{x\}, \{x, y\}\}$ による標準の集合論的関数表現を用い、有限列 $c \in (\mathbb{Z}_{\ge 1})^+$ はある正整数 $m \in \mathbb{Z}_{\ge 1}$ を定義域とする関数 $c: m \to \mathbb{Z}_{\ge 1}$、有限部分関数 $s'$ は有限集合 $\mathrm{dom}(s') \subset \omega$ を定義域とする関数として扱う。
     </p>
     <p>
-      固定された初期値 $n \in \mathbb{Z}_{\ge 1}$ に対し、段階 $j \lt k$ における対象宇宙指数 $\alpha_j \le \varepsilon_0$ および自然数 $T_j \in \omega$ がすでに定まっているとする。段階 $k$、上限宇宙指数 $\alpha_{\mathrm{cap}} \le \varepsilon_0$、第 $k$ 期の論理式 $\varphi$、および有限部分関数（付値）$s: D \to U(\alpha_{\mathrm{cap}})$（$D \subset \omega$ 有限、$\mathrm{FV}(\varphi) \subseteq D$）に対し、<b>司書による充足関係</b> $\mathrm{Eval}(k, \alpha_{\mathrm{cap}}, \varphi, s) \in \{\top, \bot\}$ を、辞書式順序 $(k, \alpha_{\mathrm{cap}}, \mathrm{depth}(\varphi)) \in \omega \times \mathrm{Ord} \times \omega$ に関する超限再帰によって以下のように定義する：
+      固定された初期値 $n \in \mathbb{Z}_{\ge 1}$ に対し、段階 $j \lt k$ における対象宇宙指数 $\alpha_j \le \varepsilon_0$ および自然数 $T_j \in \omega$ がすでに定まっているとする（実際には本節の評価定義と 2.4節の状態更新を合わせ、段階 $k$ に関する帰納法によって交互に定まる）。段階 $k$、上限宇宙指数 $\alpha_{\mathrm{cap}} \le \varepsilon_0$、第 $k$ 期の論理式 $\varphi$、および有限部分関数（付値）$s: D \to U(\alpha_{\mathrm{cap}})$（$D \subset \omega$ 有限、$\mathrm{FV}(\varphi) \subseteq D$）に対し、<b>司書による充足関係</b> $\mathrm{Eval}(k, \alpha_{\mathrm{cap}}, \varphi, s) \in \{\top, \bot\}$ を、辞書式順序 $(k, \alpha_{\mathrm{cap}}, \mathrm{depth}(\varphi)) \in \omega \times \mathrm{Ord} \times \omega$ に関する超限再帰によって以下のように定義する：
     </p>
     <ul>
       <li>項の付値 $\mathrm{val}_s(t)$ は、$t = x_i$ のとき $s(i)$、$t = \mathrm{Sum}_j$ のとき $T_j$（フォン・ノイマン自然数として $\omega \subset U(\alpha_{\mathrm{cap}})$ に属する）とする。</li>
       <li>$\neg \varphi$, $\varphi \land \psi$, $t_1 \in t_2$, $t_1 = t_2$ は通常の Tarski 流の意味論に従う。</li>
-      <li>$\exists x_i\, \varphi$：ある $a \in U(\alpha_{\mathrm{cap}})$ が存在して $\mathrm{Eval}(k, \alpha_{\mathrm{cap}}, \varphi, s[x_i \mapsto a]) = \top$ となるとき $\top$（ただし $s[x_i \mapsto a]$ は定義域 $D \cup \{i\}$ 上で $i$ に $a$ を、それ以外の元に $s$ の値を割り当てる関数である）。</li>
+      <li>$\exists x_i\, \varphi$：ある $a \in U(\alpha_{\mathrm{cap}})$ が存在して $\mathrm{Eval}(k, \alpha_{\mathrm{cap}}, \varphi, s[x_i \mapsto a]) = \top$ となるとき $\top$（ただし $s[x_i \mapsto a]$ は定義域 $D \cup \{i\}$ 上で $i$ に $a$ を割り当て、$D \setminus \{i\}$ 上で $s$ の値を引き継ぐ関数であり、$i \in D$ の場合は $i$ の値を $a$ で上書きする）。</li>
       <li>$\mathrm{UnivSat}(t_1, t_2, t_3)$：$\beta := \mathrm{val}_s(t_1)$, $c := \mathrm{val}_s(t_2)$, $s' := \mathrm{val}_s(t_3)$ とおき、次の4条件がすべて成り立つ場合に限り $\mathrm{Eval}(k, \beta, \psi_c^{(k)}, s')$ の値を返し、それ以外は $\bot$ とする：
         <ol>
           <li>$\beta \in \mathrm{Ord}$ かつ $\beta \lt \alpha_{\mathrm{cap}}$；</li>
-          <li>$c \in (\mathbb{Z}_{\ge 1})^{\lt\omega}$ は第 $k$ 期の適格な論理式 $\psi_c^{(k)}$ へ復号可能である；</li>
+          <li>$c \in (\mathbb{Z}_{\ge 1})^+$ は第 $k$ 期の適格な論理式 $\psi_c^{(k)}$ へ復号可能である；</li>
           <li>$s'$ は有限部分関数（$\mathrm{dom}(s') \subset \omega$ 有限）であり $\mathrm{FV}(\psi_c^{(k)}) \subseteq \mathrm{dom}(s')$；</li>
           <li>$\mathrm{ran}(s') \subseteq U(\beta)$。</li>
         </ol>
       </li>
       <li>$\mathrm{Oracle}_j(t_1, t_2)$（$0 \le j \lt k$）：$c := \mathrm{val}_s(t_1)$, $s' := \mathrm{val}_s(t_2)$ とおき、次の3条件がすべて成り立つ場合に限り $\mathrm{Eval}(j, \alpha_j, \psi_c^{(j)}, s')$ の値を返し、それ以外は $\bot$ とする：
         <ol>
-          <li>$c \in (\mathbb{Z}_{\ge 1})^{\lt\omega}$ は第 $j$ 期の適格な論理式 $\psi_c^{(j)}$ へ復号可能である；</li>
+          <li>$c \in (\mathbb{Z}_{\ge 1})^+$ は第 $j$ 期の適格な論理式 $\psi_c^{(j)}$ へ復号可能である；</li>
           <li>$s'$ は有限部分関数（$\mathrm{dom}(s') \subset \omega$ 有限）であり $\mathrm{FV}(\psi_c^{(j)}) \subseteq \mathrm{dom}(s')$；</li>
           <li>$\mathrm{ran}(s') \subseteq U(\alpha_j)$。</li>
         </ol>
@@ -665,8 +665,8 @@
       <tbody>
         <tr>
           <td><b><a href="https://googology.fandom.com/ja/wiki/%E3%83%A9%E3%83%A8%E6%95%B0" target="_blank" rel="noopener noreferrer">ラヨ数</a></b></td>
-          <td>1階集合論（$\mathrm{ZFC}$ 相当・1000記号）</td>
-          <td>$U(\varepsilon_0)$ の規模・文字数 $B$・反復構造のすべてでこちらが大きく上回る。</td>
+          <td>1階集合論（FOST・$10^{100}$ 記号未満）</td>
+          <td>標準的な $\mathrm{ZFC}$（巨大基数なし）モデル上の解釈と比較した場合、$U(\varepsilon_0)$ の規模・文字数 $B$・反復構造によりこちらが大きく上回る。<br><span style="font-size:11.5px; color:#54595d;">（※原定義は宇宙 $V$ 全体を対象としており、もし同じ「超コンパクト基数列を持つ宇宙 $V$」の上で $\mathrm{Rayo}(10^{100})$ を評価した場合は、本定義自体が $10^{100}$ 記号未満で記述できるため値が逆転する。）</span></td>
         </tr>
         <tr>
           <td><b><a href="https://googology.fandom.com/ja/wiki/%E5%B7%A8%E5%A4%A7%E6%95%B0%E5%BA%AD%E5%9C%92%E6%95%B0" target="_blank" rel="noopener noreferrer">巨大数庭園数（LNGN）</a></b><br><span style="font-size:11.5px; color:#54595d;">※標準想定解釈・修復版</span></td>
