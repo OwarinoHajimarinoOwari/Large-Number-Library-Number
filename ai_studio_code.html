@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>巨大数図書館数</title>
+
+  <!-- 巨大数研究 Wiki (Fandom) と同じ Rubik フォント -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- MathJax v3 設定 -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --bg-page: #f3f5f7;
+      --bg-article: #ffffff;
+      --bg-box: #f8f9fa;
+      --bg-header-accent: #eaecf0;
+      --border-color: #a2a9b1;
+      --border-light: #dadde1;
+      --text-main: #202122;
+      --text-muted: #54595d;
+      --link-color: #0645ad;
+      --link-hover: #0b0080;
+      --accent-bar: #3366cc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Rubik", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      color: var(--link-hover);
+    }
+
+    /* メインコンテナ */
+    .wiki-wrapper {
+      max-width: 1040px;
+      margin: 24px auto 48px;
+      background-color: var(--bg-article);
+      border: 1px solid var(--border-light);
+      padding: 28px 36px 44px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    /* パンくず */
+    .page-meta-top {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    h1.page-title {
+      font-family: "Rubik", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 400;
+      margin: 0 0 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-color);
+      line-height: 1.25;
+    }
+
+    .page-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* インフォボックス */
+    .infobox {
+      float: right;
+      clear: right;
+      width: 300px;
+      margin: 0 0 18px 24px;
+      background-color: var(--bg-box);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      line-height: 1.5;
+      border-collapse: collapse;
+    }
+
+    .infobox-title {
+      background-color: #dce4f2;
+      color: #101418;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px 10px;
+      font-size: 14.5px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .infobox-sub {
+      background-color: #eef2f8;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th,
+    .infobox td {
+      padding: 6px 9px;
+      border-top: 1px solid var(--border-light);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .infobox th {
+      width: 36%;
+      font-weight: 700;
+      background-color: #f1f3f5;
+      color: #202122;
+    }
+
+    /* 正式名称引用ブロック */
+    blockquote.formal-name {
+      margin: 14px 0 18px;
+      padding: 12px 16px;
+      background-color: var(--bg-box);
+      border-left: 4px solid var(--accent-bar);
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      font-size: 13.5px;
+      color: #2c2f33;
+      overflow: hidden;
+    }
+
+    /* 注意書きボックス（Wiki風バナー） */
+    .disclaimer-box {
+      margin: 14px 0 20px;
+      padding: 12px 16px;
+      background-color: #fdfaf2;
+      border: 1px solid #e6d7a8;
+      border-left: 4px solid #d99b26;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #2c2f33;
+      overflow: hidden;
+    }
+
+    .disclaimer-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #6b4e00;
+    }
+
+    .disclaimer-box ul {
+      margin: 4px 0 0;
+      padding-left: 20px;
+    }
+
+    .disclaimer-box li {
+      margin-bottom: 3px;
+    }
+
+    /* 目次ボックス */
+    .toc {
+      display: table;
+      min-width: 260px;
+      max-width: 420px;
+      margin: 18px 0 24px;
+      padding: 10px 14px;
+      background-color: var(--bg-box);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+    }
+
+    .toc-header {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .toc-toggle {
+      font-weight: 400;
+      font-size: 12px;
+      margin-left: 6px;
+      cursor: pointer;
+      color: var(--link-color);
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding-left: 0;
+    }
+
+    .toc ul ul {
+      padding-left: 18px;
+    }
+
+    .toc li {
+      margin: 2px 0;
+    }
+
+    .toc-number {
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    /* 見出し（Fandom / 巨大数研究 Wiki 準拠のゴシック体） */
+    h2 {
+      font-family: "Rubik", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      margin: 30px 0 12px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    h3 {
+      font-family: "Rubik", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 22px 0 8px;
+      color: #101418;
+    }
+
+    h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 16px 0 6px;
+      color: #2c2f33;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 6px 0 14px;
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    /* 注意・注釈ボックス */
+    .note-box {
+      margin: 14px 0;
+      padding: 10px 14px;
+      background-color: #f6f9fe;
+      border: 1px solid #c8d8f0;
+      border-left: 4px solid var(--accent-bar);
+      font-size: 13.5px;
+      overflow: hidden;
+    }
+
+    /* 比較表 */
+    table.wikitable {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 13.5px;
+      background-color: #fff;
+    }
+
+    table.wikitable th,
+    table.wikitable td {
+      border: 1px solid var(--border-color);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.wikitable th {
+      background-color: var(--bg-header-accent);
+      font-weight: 700;
+    }
+
+    /* カテゴリ枠 */
+    .categories {
+      margin-top: 34px;
+      padding: 10px 14px;
+      background-color: var(--bg-box);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+    }
+
+    .categories span.cat-tag {
+      display: inline-block;
+      margin-right: 10px;
+      color: var(--link-color);
+    }
+
+    .clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    /* 数式のはみ出し防止 */
+    mjx-container[display="true"] {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 4px 0;
+    }
+
+    footer.wiki-footer {
+      max-width: 1040px;
+      margin: 0 auto 30px;
+      padding: 0 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      .wiki-wrapper {
+        margin: 0;
+        padding: 18px 16px 32px;
+        border-left: none;
+        border-right: none;
+      }
+
+      .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 18px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="wiki-wrapper clearfix">
+    <div class="page-meta-top">計算不可能な巨大数 &gt; 巨大数図書館数</div>
+
+    <h1 class="page-title">巨大数図書館数</h1>
+    <div class="page-subtitle">作成：終わりの始まりの終わり</div>
+
+    <!-- 右側インフォボックス -->
+    <aside class="infobox">
+      <div class="infobox-title">巨大数図書館数</div>
+      <div class="infobox-sub">Large Number Library Number</div>
+      <table>
+        <tr>
+          <th>略称</th>
+          <td>巨大数図書館数 / $\mathcal{L}(B)$</td>
+        </tr>
+        <tr>
+          <th>考案者</th>
+          <td>終わりの始まりの終わり</td>
+        </tr>
+        <tr>
+          <th>公開年</th>
+          <td>2026年</td>
+        </tr>
+        <tr>
+          <th>分類</th>
+          <td>計算不可能な巨大数</td>
+        </tr>
+        <tr>
+          <th>基盤公理</th>
+          <td>$\mathrm{ZFC} + \text{順序型 }\varepsilon_0+2\text{ の超コンパクト基数列}$<br><span style="font-size:11.5px; color:#54595d;">（※強到達不能基数版も併記）</span></td>
+        </tr>
+        <tr>
+          <th>値</th>
+          <td>$\mathcal{L}(1{,}312{,}000)$</td>
+        </tr>
+        <tr>
+          <th>関係する数</th>
+          <td>
+            <a href="https://googology.fandom.com/ja/wiki/%E5%B7%A8%E5%A4%A7%E6%95%B0%E5%BA%AD%E5%9C%92%E6%95%B0" target="_blank" rel="noopener noreferrer">巨大数庭園数</a>・<a href="https://googology.fandom.com/ja/wiki/%E3%83%A9%E3%83%A8%E6%95%B0" target="_blank" rel="noopener noreferrer">ラヨ数</a>・<a href="https://github.com/ninnjinn008/moon_destroyer_number" target="_blank" rel="noopener noreferrer">月絶天葬数</a>
+          </td>
+        </tr>
+      </table>
+    </aside>
+
+    <p>
+      <b>巨大数図書館数</b>（きょだいすうとしょかんすう、英: <i>Large Number Library Number</i>）は、僕（終わりの始まりの終わり）が考案した、一階述語論理と集合論的宇宙の階層、および多重集合順序による超限段階反復を用いて定義される計算不可能な巨大数である。
+    </p>
+    <p>
+      構文のアルファベットや初期値 $B = 1{,}312{,}000$ は、ホルヘ・ルイス・ボルヘスの小説『<a href="https://ja.wikipedia.org/wiki/%E3%83%90%E3%83%99%E3%83%AB%E3%81%AE%E5%9B%B3%E6%9B%B8%E9%A4%A8" target="_blank" rel="noopener noreferrer">バベルの図書館</a>』（25文字、1冊 $410 \times 40 \times 80$ 文字）をモチーフにした。正式名称は以下の通りで、長いので本ページでは略称の「巨大数図書館数」として解説を進める。
+    </p>
+
+    <blockquote class="formal-name">
+      さあ盟友、ついに巨大数図書館の完成だ！ この図書館の機能を説明しよう。まず１つ目は書庫と本の判定機能。文字列を読み込むと、それがどの書庫の番号を表しているかやどの書庫でちゃんと読める本なのかを自動で判定してくれるんだ。次に２つ目が本の解読機能。書庫を指定してそこで読める本を読み込ませると、奥の書庫や昔の司書の知恵も借りながら、その本が教えてくれる数や次の書庫の番号を読み解いてくれるのさ。そして肝心の３つ目が巨大数の生成機能。ひとたび自然数を入力すると、それを文字数の上限とした範囲内にある全文字列を探索し、それぞれを判定機能に読み込ませることで書庫ごとにちゃんと読める本だけを残して列挙し、更に解読機能に読み込ませることでそれらが教えてくれる数や小さな書庫をすべて手に入れるんだ。あとは手に入れた数を上限に足して文字の種類を増やしながら、見つかった書庫が尽きるまで同じことを繰り返し、すべてをまとめ上げることで新たな巨大数を生み出せるんだ！ え？ それで本当に巨大な数が得られるのかって？ 相変わらず盟友は疑り深いなあ。でもいいさ、410ページ、40行、80文字で綴られた全パターンの本が蔵書された巨大数図書館がここにある。これを解読機能に読み込ませれば、どれほど巨大な数を生み出せるのかを教えてくれるからね。え？ この本の文字数？ そんなものを知って何になるんだい？
+    </blockquote>
+
+    <!-- 注意書き -->
+    <div class="disclaimer-box">
+      <div class="disclaimer-title">注意書き</div>
+      <ul>
+        <li><b>制作方法について</b>：この巨大数は、僕（終わりの始まりの終わり）がアイディアを出しつつ、AIと議論を重ねながら定義を作成・整理したものです。</li>
+        <li><b>このページについて</b>：本ページのHTMLおよび解説構成も、AIに作成してもらっています。</li>
+        <li><b>数学的なご質問等について</b>：作者は現在<b>高校1年生</b>であるため、高度な集合論・巨大基数論・数理論理学に関する専門的なご質問や深い数学的議論には対応できない場合があります。あらかじめご了承ください。</li>
+      </ul>
+    </div>
+
+    <!-- 目次 -->
+    <nav class="toc" aria-label="目次">
+      <div class="toc-header">
+        目次
+        <span class="toc-toggle" id="tocToggle">[非表示]</span>
+      </div>
+      <ul id="tocList">
+        <li><a href="#sec-overview"><span class="toc-number">1</span> 概要</a></li>
+        <li>
+          <a href="#sec-definition"><span class="toc-number">2</span> 定義</a>
+          <ul>
+            <li><a href="#sec-2-1"><span class="toc-number">2.1</span> 公理系と宇宙の階層</a></li>
+            <li><a href="#sec-2-2"><span class="toc-number">2.2</span> アルファベットと構文（本）</a></li>
+            <li><a href="#sec-2-3"><span class="toc-number">2.3</span> 司書による評価写像と一意指示（意味論）</a></li>
+            <li><a href="#sec-2-4"><span class="toc-number">2.4</span> 巨大数図書館関数 $\mathcal{L}(n)$</a></li>
+            <li><a href="#sec-2-5"><span class="toc-number">2.5</span> 巨大数図書館数の定義</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#sec-explanation"><span class="toc-number">3</span> 設計解説・特徴</a>
+          <ul>
+            <li><a href="#sec-3-1"><span class="toc-number">3.1</span> ポーランド記法と一意可読性</a></li>
+            <li><a href="#sec-3-2"><span class="toc-number">3.2</span> 小さな例と一意指示</a></li>
+            <li><a href="#sec-3-3"><span class="toc-number">3.3</span> 内部真理述語とオラクルの動的追加</a></li>
+            <li><a href="#sec-3-4"><span class="toc-number">3.4</span> 停止性の直感的理解</a></li>
+          </ul>
+        </li>
+        <li><a href="#comparison"><span class="toc-number">4</span> 大きさ・既存巨大数との比較</a></li>
+        <li><a href="#sec-related"><span class="toc-number">5</span> 関連項目</a></li>
+      </ul>
+    </nav>
+
+    <!-- 1. 概要 -->
+    <h2 id="sec-overview">1 概要</h2>
+    <p>
+      巨大数図書館数は、各段階 $k$ において対象宇宙 $U(\alpha_k) = V_{\kappa_{\alpha_k}}$ 上で長さ $L_k$ 以下の適格な一階論理式（本）を全探索し、唯一の対象を一意に指示するもの（$\mathrm{Den}_k$）を回収して次の段階へ送り込む手続きによって構成している。
+    </p>
+    <p>
+      設計にあたっては、自己言及的パラドックスやモデル解釈の曖昧さを徹底して避けるため、以下の4点を軸に組んだ。
+    </p>
+    <ul>
+      <li><b>最小基数列による宇宙の固定</b>：各 $\alpha \le \varepsilon_0$ に対し、超コンパクト基数（または強到達不能基数）の狭義単調増加列の最小元 $\kappa_\alpha$ をとることで、宇宙 $U(\alpha) := V_{\kappa_\alpha}$ を一意に固定している。</li>
+      <li><b>超限再帰による充足定義</b>：対象言語の内部公理で Henkin 定数などを置くのではなく、辞書式順序 $(k, \alpha_{\mathrm{cap}}, \mathrm{depth}(\varphi))$ に関する超限再帰 $\mathrm{Eval}$ によって外部から厳密に意味論を与えている。</li>
+      <li><b>段階的な定数・オラクル拡張</b>：各段階 $k$ を終えるごとに、直前までの自然数の総和 $T_j$ を表す長さ1の定数記号 $\mathrm{Sum}_j$ と、直前までの真理関数を呼び出すオラクル述語記号 $\mathrm{Or}_j$ をアルファベットに追加している。</li>
+      <li><b>多重集合順序による確実な停止性</b>：回収された順序数のうち現在の宇宙指数 $\alpha_k$ 未満のものを多重集合 $M_k$ に追加し、常に最小元 $\min(M_k)$ を取り出して処理することで、$\varepsilon_0 + 1$ 上の整礎的な多重集合順序に従って必ず有限段階で終了するようにした。</li>
+    </ul>
+
+    <!-- 2. 定義 -->
+    <h2 id="sec-definition">2 定義</h2>
+
+    <h3 id="sec-2-1">2.1 公理系と宇宙の階層</h3>
+    <p>
+      基盤公理系を $\mathrm{ZFC} + \text{「順序型 } \varepsilon_0 + 2 \text{ の超コンパクト基数の狭義単調増加列が存在する」}$ とする。各順序数 $\alpha \le \varepsilon_0 + 1$ に対し、超コンパクト基数の列を
+    </p>
+    $$\kappa_\alpha := \min\bigl\{\kappa \in \mathrm{Ord} \;\big|\; \kappa \text{ は超コンパクト基数であり、かつ } \forall \beta \lt \alpha\,(\kappa_\beta \lt \kappa)\bigr\}$$
+    <p>
+      と一意に定め、各 $\alpha \le \varepsilon_0$ に対して第 $\alpha$ 宇宙を
+    </p>
+    $$U(\alpha) := V_{\kappa_\alpha}$$
+    <p>
+      とおく。各 $U(\alpha)$ は $\mathrm{ZFC}$ の推移的モデルであり、$\beta \lt \alpha$ ならば $U(\beta) \in U(\alpha)$ かつ $U(\beta) \subset U(\alpha)$ を満たす。また、以下の手続きに現れる各段階の真理関数はすべて $U(\varepsilon_0 + 1)$ 内の集合として存在する。
+    </p>
+    <div class="note-box">
+      <b>注</b>：強到達不能基数版として定義する場合は、上の「超コンパクト基数」を「強到達不能基数」に置換する。
+    </div>
+
+    <h3 id="sec-2-2">2.2 アルファベットと構文（本）</h3>
+    <p>
+      基礎アルファベットをボルヘスの25文字からなる集合
+    </p>
+    $$\Sigma_0 := \{\mathrm{a}, \mathrm{b}, \dots, \mathrm{v}, \text{空白}, \text{カンマ}, \text{ピリオド}\}$$
+    <p>
+      （文字の順は $\mathrm{a}, \mathrm{b}, \dots, \mathrm{v}$ の22文字に続き、$\text{空白}, \text{カンマ}, \text{ピリオド}$ とする）とする。各段階 $k \in \omega$ におけるアルファベット $\Sigma_k$ を
+    </p>
+    $$\Sigma_k := \Sigma_0 \cup \{\mathrm{Sum}_j, \mathrm{Or}_j \mid 0 \le j \lt k\}$$
+    <p>
+      と定め、単射コード $\mathrm{id}: \Sigma_k \to \mathbb{Z}_{\ge 1}$ を、$\Sigma_0$ の第 $m$ 文字（$1 \le m \le 25$、すなわち $\mathrm{a}=1, \dots, \mathrm{v}=22, \text{空白}=23, \text{カンマ}=24, \text{ピリオド}=25$）に対して $m$、$\mathrm{Sum}_j$ に対して $26 + 2j$、$\mathrm{Or}_j$ に対して $27 + 2j$ として与える。
+    </p>
+    <p>
+      $\Sigma_k$ 上の有限空でない文字列 $w \in \Sigma_k^{\lt\omega} \setminus \{\varepsilon\}$ の文字数（$\Sigma_k$ の元としての列の長さ；$\mathrm{Sum}_j, \mathrm{Or}_j$ もそれぞれ長さ $1$ と数える）を $|w|$ と記す。これらの文字列のうち、ポーランド記法により以下の構文規則で一意に論理式へ解析できるものを、第 $k$ 期における<b>適格な本（論理式）</b>と呼ぶ（$\mathrm{k}$〜$\mathrm{v}$, 空白, カンマ, ピリオドの15文字を含む列や構文規則に反する列は不適格とする）：
+    </p>
+    <ul>
+      <li><b>変数記号</b>：文字 $\mathrm{g}$ の直後に、$\mathrm{h}$ ($0$) と $\mathrm{i}$ ($1$) による先頭 $0$ を持たない正規2進表記（ただし $0$ は $\mathrm{h}$ のみ）が続き、$\mathrm{j}$ で終端する部分列を、変数 $x_i$（$i \in \omega$）とみなす。</li>
+      <li><b>項（Term）</b>：変数 $x_i$、または定数記号 $\mathrm{Sum}_j$（$0 \le j \lt k$）。</li>
+      <li><b>論理式（Formula）</b>：
+        <ul>
+          <li>$\mathrm{a}\,\varphi$ ： $\neg \varphi$</li>
+          <li>$\mathrm{b}\,\varphi\,\psi$ ： $\varphi \land \psi$</li>
+          <li>$\mathrm{c}\,x_i\,\varphi$ ： $\exists x_i\, \varphi$</li>
+          <li>$\mathrm{d}\,t_1\,t_2$ ： $t_1 \in t_2$</li>
+          <li>$\mathrm{e}\,t_1\,t_2$ ： $t_1 = t_2$</li>
+          <li>$\mathrm{f}\,t_1\,t_2\,t_3$ ： $\mathrm{UnivSat}(t_1, t_2, t_3)$</li>
+          <li>$\mathrm{Or}_j\,t_1\,t_2$（$0 \le j \lt k$）： $\mathrm{Oracle}_j(t_1, t_2)$</li>
+        </ul>
+      </li>
+    </ul>
+    <p>
+      自由変数の集合 $\mathrm{FV}(\varphi) \subset \omega$ および構文木深さ $\mathrm{depth}(\varphi) \in \omega$ は通常通り構造帰納法で定める（$\mathrm{UnivSat}$ や $\mathrm{Oracle}_j$ の引数となる項の変数もすべて自由変数に含め、$\mathrm{depth}$ は原子論理式 $t_1 \in t_2$, $t_1 = t_2$, $\mathrm{UnivSat}(t_1, t_2, t_3)$, $\mathrm{Oracle}_j(t_1, t_2)$ に対して $0$、$\neg\varphi$ と $\exists x_i\,\varphi$ に対して $\mathrm{depth}(\varphi)+1$、$\varphi \land \psi$ に対して $\max(\mathrm{depth}(\varphi), \mathrm{depth}(\psi))+1$ とする）。また、正整数の有限列 $c \in (\mathbb{Z}_{\ge 1})^{\lt\omega}$ の各成分が $\mathrm{id}(\Sigma_k)$ に属し、$\mathrm{id}^{-1}$ により復号された文字列が第 $k$ 期の適格な論理式を表すとき、その論理式を $\psi_c^{(k)}$ と記す。
+    </p>
+
+    <h3 id="sec-2-3">2.3 司書による評価写像と一意指示（意味論）</h3>
+    <p>
+      以下、順序対 $(x, y) := \{\{x\}, \{x, y\}\}$ による標準の集合論的関数表現を用い、有限列 $c \in (\mathbb{Z}_{\ge 1})^{\lt\omega}$ はある $m \in \omega$ を定義域とする関数 $c: m \to \mathbb{Z}_{\ge 1}$、有限部分関数 $s'$ は有限集合 $\mathrm{dom}(s') \subset \omega$ を定義域とする関数として扱う。
+    </p>
+    <p>
+      固定された初期値 $n \in \mathbb{Z}_{\ge 1}$ に対し、段階 $j \lt k$ における対象宇宙指数 $\alpha_j \le \varepsilon_0$ および自然数 $T_j \in \omega$ がすでに定まっているとする。段階 $k$、上限宇宙指数 $\alpha_{\mathrm{cap}} \le \varepsilon_0$、第 $k$ 期の論理式 $\varphi$、および有限部分関数（付値）$s: D \to U(\alpha_{\mathrm{cap}})$（$D \subset \omega$ 有限、$\mathrm{FV}(\varphi) \subseteq D$）に対し、<b>司書による充足関係</b> $\mathrm{Eval}(k, \alpha_{\mathrm{cap}}, \varphi, s) \in \{\top, \bot\}$ を、辞書式順序 $(k, \alpha_{\mathrm{cap}}, \mathrm{depth}(\varphi)) \in \omega \times \mathrm{Ord} \times \omega$ に関する超限再帰によって以下のように定義する：
+    </p>
+    <ul>
+      <li>項の付値 $\mathrm{val}_s(t)$ は、$t = x_i$ のとき $s(i)$、$t = \mathrm{Sum}_j$ のとき $T_j$（フォン・ノイマン自然数として $\omega \subset U(\alpha_{\mathrm{cap}})$ に属する）とする。</li>
+      <li>$\neg \varphi$, $\varphi \land \psi$, $t_1 \in t_2$, $t_1 = t_2$ は通常の Tarski 流の意味論に従う。</li>
+      <li>$\exists x_i\, \varphi$：ある $a \in U(\alpha_{\mathrm{cap}})$ が存在して $\mathrm{Eval}(k, \alpha_{\mathrm{cap}}, \varphi, s[x_i \mapsto a]) = \top$ となるとき $\top$（ただし $s[x_i \mapsto a]$ は定義域 $D \cup \{i\}$ 上で $i$ に $a$ を、それ以外の元に $s$ の値を割り当てる関数である）。</li>
+      <li>$\mathrm{UnivSat}(t_1, t_2, t_3)$：$\beta := \mathrm{val}_s(t_1)$, $c := \mathrm{val}_s(t_2)$, $s' := \mathrm{val}_s(t_3)$ とおき、次の4条件がすべて成り立つ場合に限り $\mathrm{Eval}(k, \beta, \psi_c^{(k)}, s')$ の値を返し、それ以外は $\bot$ とする：
+        <ol>
+          <li>$\beta \in \mathrm{Ord}$ かつ $\beta \lt \alpha_{\mathrm{cap}}$；</li>
+          <li>$c \in (\mathbb{Z}_{\ge 1})^{\lt\omega}$ は第 $k$ 期の適格な論理式 $\psi_c^{(k)}$ へ復号可能である；</li>
+          <li>$s'$ は有限部分関数（$\mathrm{dom}(s') \subset \omega$ 有限）であり $\mathrm{FV}(\psi_c^{(k)}) \subseteq \mathrm{dom}(s')$；</li>
+          <li>$\mathrm{ran}(s') \subseteq U(\beta)$。</li>
+        </ol>
+      </li>
+      <li>$\mathrm{Oracle}_j(t_1, t_2)$（$0 \le j \lt k$）：$c := \mathrm{val}_s(t_1)$, $s' := \mathrm{val}_s(t_2)$ とおき、次の3条件がすべて成り立つ場合に限り $\mathrm{Eval}(j, \alpha_j, \psi_c^{(j)}, s')$ の値を返し、それ以外は $\bot$ とする：
+        <ol>
+          <li>$c \in (\mathbb{Z}_{\ge 1})^{\lt\omega}$ は第 $j$ 期の適格な論理式 $\psi_c^{(j)}$ へ復号可能である；</li>
+          <li>$s'$ は有限部分関数（$\mathrm{dom}(s') \subset \omega$ 有限）であり $\mathrm{FV}(\psi_c^{(j)}) \subseteq \mathrm{dom}(s')$；</li>
+          <li>$\mathrm{ran}(s') \subseteq U(\alpha_j)$。</li>
+        </ol>
+      </li>
+    </ul>
+    <p>
+      再帰において $(k, \alpha_{\mathrm{cap}}, \mathrm{depth}(\varphi))$ が厳密に降下し、かつ付値の値域が現在の宇宙に収まる不変条件が保存されるため、$\mathrm{Eval}$ は一意に定まる。
+    </p>
+    <p>
+      さらに段階 $k$ の対象宇宙指数 $\alpha_k \le \varepsilon_0$ が与えられたとき、第 $k$ 期の論理式 $\varphi$ が $\mathrm{FV}(\varphi) = \{0\}$ を満たし、集合
+    </p>
+    $$S_{k, \alpha_k}(\varphi) := \bigl\{a \in U(\alpha_k) \;\big|\; \mathrm{Eval}(k, \alpha_k, \varphi, \{0 \mapsto a\}) = \top\bigr\}$$
+    <p>
+      が単元集合 $\{a^*\}$ となるとき、$\varphi$ は $a^*$ を一意に指示すると言い、$\mathrm{Den}_k(\varphi) := a^*$ とおく（単元集合でなければ未定義）。
+    </p>
+
+    <h3 id="sec-2-4">2.4 巨大数図書館関数 $\mathcal{L}(n)$</h3>
+    <p>
+      任意の元 $x$ を重複度 $1$ で含む単元多重集合を $[x]$、多重集合の重複度を減じる差を $\setminus$、和を $\uplus$ で表す。任意の正整数 $n \in \mathbb{Z}_{\ge 1}$ を初期値として、初期状態を
+    </p>
+    $$L_0(n) := n, \qquad M_0(n) := [\varepsilon_0]$$
+    <p>
+      と定める。各段階 $k = 0, 1, 2, \dots$ に対し、$M_k(n) \neq \emptyset$ である限り司書は以下の操作を反復する：
+    </p>
+    <ol>
+      <li><b>最小元の抽出</b>：
+        $$\alpha_k(n) := \min\bigl(M_k(n)\bigr), \qquad M'_k(n) := M_k(n) \setminus [\alpha_k(n)]$$
+      </li>
+      <li><b>第 $k$ 期図書館の開館と一意指示対象の回収</b>：
+        第 $k$ 期における<b>図書館</b>（蔵書集合）を
+        $$\mathcal{B}_k(n) := \bigl\{\varphi \;\big|\; \varphi \text{ は }\Sigma_k\text{ 上の長さ } 1 \le |\varphi| \le L_k(n) \text{ の適格な本}\bigr\}$$
+        とし、$\alpha_k := \alpha_k(n)$ のもとで司書が回収する一意指示対象全体の集合を
+        $$D_k(n) := \bigl\{\mathrm{Den}_k(\varphi) \;\big|\; \varphi \in \mathcal{B}_k(n) \text{ かつ } \mathrm{Den}_k(\varphi) \text{ が定義される}\bigr\}$$
+        とおく（$|\Sigma_k| = 25 + 2k$ より $\mathcal{B}_k(n)$ および $D_k(n)$ は有限集合である）。
+      </li>
+      <li><b>総和および次期状態の更新</b>：
+        $$T_k(n) := \sum_{m \in D_k(n) \cap \omega} m, \qquad O_k(n) := \bigl\{\beta \in D_k(n) \cap \mathrm{Ord} \;\big|\; \beta \lt \alpha_k(n)\bigr\}$$
+        （ただし空和は $0$ とする）とおき、次期の最大文字数上限および多重集合を
+        $$L_{k+1}(n) := L_k(n) + T_k(n), \qquad M_{k+1}(n) := M'_k(n) \uplus O_k(n)$$
+        と定義する（ここで集合 $O_k(n)$ の各元は重複度 $1$ の多重集合として加える）。
+      </li>
+    </ol>
+    <p>
+      各段階 $k$ で $M_{k+1}(n)$ は有限多重集合 $M_k(n)$ の元 $\alpha_k(n)$ を1個削除し、すべて $\alpha_k(n)$ 未満の有限個の順序数集合 $O_k(n)$ に置き換えて得られるため、Dershowitz–Manna の多重集合順序 $\lt_{\mathrm{mul}}$ に関して厳密に $M_{k+1}(n) \lt_{\mathrm{mul}} M_k(n)$ が成立する（元を降順に並べてとる順序数和 $\sum \omega^\beta$、あるいは自然和 $\bigoplus_{\beta \in M} \omega^\beta \lt \omega^{\varepsilon_0 + 1} = \varepsilon_0 \cdot \omega$ への写像による厳密降下）。ゆえに整礎性より $M_{k^*(n)}(n) = \emptyset$ となる最小の有限段階 $k^*(n) \in \omega$ が一意に存在する。
+    </p>
+    <p>
+      このとき、<b>巨大数図書館関数</b> $\mathcal{L}: \mathbb{Z}_{\ge 1} \to \mathbb{Z}_{\ge 1}$ を
+    </p>
+    $$\mathcal{L}(n) := L_{k^*(n)}(n)$$
+    <p>
+      と定義する。
+    </p>
+
+    <h3 id="sec-2-5">2.5 巨大数図書館数の定義</h3>
+    <p>
+      ボルヘス『バベルの図書館』における1冊の文字数（410ページ × 1ページ40行 × 1行80文字）を
+    </p>
+    $$B := 410 \times 40 \times 80 = 1{,}312{,}000$$
+    <p>
+      とし、これを巨大数図書館関数 $\mathcal{L}$ の初期値に代入した値
+    </p>
+    $$\text{巨大数図書館数} := \mathcal{L}(B) = \mathcal{L}(1{,}312{,}000)$$
+    <p>
+      を<b>巨大数図書館数</b>と定義する。
+    </p>
+
+    <!-- 3. 解説 -->
+    <h2 id="sec-explanation">3 設計解説・特徴</h2>
+
+    <h3 id="sec-3-1">3.1 ポーランド記法と一意可読性</h3>
+    <p>
+      『バベルの図書館』のように指定文字数以内の文字列を総当たりする枠組みでは、括弧を省いて1文字あたりの表現密度を上げつつ構文の曖昧さをなくしたかったため、ポーランド記法を採用した。各演算子（$\mathrm{a}, \mathrm{b}, \mathrm{c}, \mathrm{d}, \mathrm{e}, \mathrm{f}, \mathrm{Or}_j$）は先頭文字が互いに素であり、引数となる変数（$\mathrm{g}$ から始まり $\mathrm{j}$ で終わる2進列）および定数（$\mathrm{Sum}_j$）とも先頭文字が分離されているため、左から1回の走査で適格性判定と構文木復元が一意に行える。
+    </p>
+
+    <h3 id="sec-3-2">3.2 小さな例と一意指示</h3>
+    <p>
+      第 $k=0$ 期では $\mathrm{Sum}_j, \mathrm{Or}_j$ が存在しないため、自由変数 $x_0 = \mathrm{ghj}$ について対象を一意に指示する最短クラスの論理式は、空集合 $\emptyset = 0$ を表す長さ12の文字列
+    </p>
+    $$\mathrm{acgijdgijghj} \quad \bigl(\neg \exists x_1\,(x_1 \in x_0)\bigr)$$
+    <p>
+      の付近に現れる。したがって $1 \le n \le 11$ では $D_0(n) = \emptyset$ となり、$\mathcal{L}(n) = n$ である。
+    </p>
+
+    <h3 id="sec-3-3">3.3 内部真理述語とオラクルの動的追加</h3>
+    <p>
+      この関数の肝は、2種類の真理述語と定数圧縮を組み合わせた自己拡張ループにある。
+    </p>
+    <ul>
+      <li><b>$\mathrm{UnivSat}$</b>：現在の宇宙指数 $\alpha_{\mathrm{cap}}$ 未満の任意の書庫 $\beta$ に対する充足関係を言語内で照会できる。</li>
+      <li><b>$\mathrm{Oracle}_j$ と $\mathrm{Sum}_j$</b>：多重集合から最小元 $\alpha_k = \min(M_k)$ を取り出すルールにした結果、第1期以降は第0期（$\alpha_0 = \varepsilon_0$）より小さな宇宙 $U(\alpha_k)$ にいったん降りることになる。そこで $\mathrm{Or}_j$ をアルファベットに追加することで、<b>下位宇宙のサンドボックス内にいながら、過去の最高宇宙 $U(\varepsilon_0)$ をはじめとする全過去段階の真理判定を呼び出せる</b>ようにした。さらに $\mathrm{Sum}_{k-1}$ によって直前段階までの総和を長さ1の定数として参照でき、$\mathrm{Or}_j$ の引数にコード列を表す変数を渡せるため、わずかな文字数で「前の全オラクルと $\mathrm{Sum}_{k-1}$ を用いた対角化」が書けるようになっている。</li>
+    </ul>
+
+    <h3 id="sec-3-4">3.4 停止性の直感的理解</h3>
+    <p>
+      多重集合 $M_k$ の更新は「袋の中から一番小さい順序数チケットを1枚捨て、代わりにそのチケットより真に小さい順序数チケットを有限個（何個でも）袋に入れる」というゲームと同じである。親より真に小さい順序数しか生めないため、どれほど途方もない枚数のチケットが増えても無限降下鎖は存在せず、必ず有限段階 $k^*(n)$ で袋が空になって停止する。
+    </p>
+
+    <!-- 4. 大きさ・比較 -->
+    <h2 id="comparison">4 大きさ・既存巨大数との比較</h2>
+    <p>
+      初期値 $B = 1{,}312{,}000$ では、第 $k=0$ 期の時点ですでに $\varepsilon_0$ 番目の超コンパクト基数の宇宙 $U(\varepsilon_0) = V_{\kappa_{\varepsilon_0}}$ 上で $\mathrm{UnivSat}$ 付きの長さ $1{,}312{,}000$ 以下の全論理式が評価される。その後、さらに多重集合順序に基づく $k^*(B)$ 段階の反復と $\mathrm{Sum}_j, \mathrm{Or}_j$ の追加がインクリメンタルに連鎖していくため、通常の急増加関数 $f_{\varepsilon_0}$ や静的な有限回反復による構成を大きく上回る。
+    </p>
+
+    <table class="wikitable">
+      <thead>
+        <tr>
+          <th>比較対象</th>
+          <th>基盤構造・言語</th>
+          <th>巨大数図書館数との比較（概要）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b><a href="https://googology.fandom.com/ja/wiki/%E3%83%A9%E3%83%A8%E6%95%B0" target="_blank" rel="noopener noreferrer">ラヨ数</a></b></td>
+          <td>1階集合論（$\mathrm{ZFC}$ 相当・1000記号）</td>
+          <td>$U(\varepsilon_0)$ の規模・文字数 $B$・反復構造のすべてでこちらが大きく上回る。</td>
+        </tr>
+        <tr>
+          <td><b><a href="https://googology.fandom.com/ja/wiki/%E5%B7%A8%E5%A4%A7%E6%95%B0%E5%BA%AD%E5%9C%92%E6%95%B0" target="_blank" rel="noopener noreferrer">巨大数庭園数（LNGN）</a></b><br><span style="font-size:11.5px; color:#54595d;">※標準想定解釈・修復版</span></td>
+          <td>$L=\{\in, U\}$ 上の公理系 $T$ と $f^{10}(10\uparrow^{10}10)$</td>
+          <td>庭園数で指摘されていた Henkin 矛盾やモデル未固定の問題を解消する形で設計した。超コンパクト基数版はもちろん、強到達不能基数版でも第0期および超限段階反復により上回ると見込まれる。</td>
+        </tr>
+        <tr>
+          <td><b><a href="https://github.com/ninnjinn008/moon_destroyer_number" target="_blank" rel="noopener noreferrer">月絶天葬数（$N_{\mathrm{Moon}}$）</a></b></td>
+          <td>$L$ の最小マーロ基数 $\kappa$ 上の $(V_{\kappa+1})^L$（純粋 $\in$-論理式）</td>
+          <td><b>超コンパクト基数版</b>では最小超コンパクト基数 $\kappa_0$ の内部に $(V_{\kappa+1})^L$ が収まるためこちらが上回る。一方、<b>強到達不能基数版</b>では公理の強さが逆転するため、$V=L$ 下では月絶天葬数の方が大きくなる。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 5. 関連項目 -->
+    <h2 id="sec-related">5 関連項目</h2>
+    <ul>
+      <li><a href="https://googology.fandom.com/ja/wiki/%E6%95%B0%E3%81%AE%E4%B8%80%E8%A6%A7" target="_blank" rel="noopener noreferrer">数の一覧（巨大数研究 Wiki）</a></li>
+      <li><a href="https://googology.fandom.com/ja/wiki/%E5%B7%A8%E5%A4%A7%E6%95%B0%E5%BA%AD%E5%9C%92%E6%95%B0" target="_blank" rel="noopener noreferrer">巨大数庭園数</a></li>
+      <li><a href="https://googology.fandom.com/ja/wiki/%E3%83%A9%E3%83%A8%E6%95%B0" target="_blank" rel="noopener noreferrer">ラヨ数</a></li>
+      <li><a href="https://github.com/ninnjinn008/moon_destroyer_number" target="_blank" rel="noopener noreferrer">月絶天葬数（GitHub）</a></li>
+      <li><a href="https://ja.wikipedia.org/wiki/%E8%B6%85%E3%82%B3%E3%83%B3%E3%83%91%E3%82%AF%E3%83%88%E5%9F%BA%E6%95%B0" target="_blank" rel="noopener noreferrer">超コンパクト基数</a> / <a href="https://ja.wikipedia.org/wiki/%E5%88%B0%E9%81%94%E4%B8%8D%E8%83%BD%E5%9F%BA%E6%95%B0" target="_blank" rel="noopener noreferrer">到達不能基数（Wikipedia）</a></li>
+      <li><a href="https://ja.wikipedia.org/wiki/%E3%83%9D%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89%E8%A8%98%E6%B3%95" target="_blank" rel="noopener noreferrer">ポーランド記法（Wikipedia）</a></li>
+      <li><a href="https://ja.wikipedia.org/wiki/%E3%83%90%E3%83%99%E3%83%AB%E3%81%AE%E5%9B%B3%E6%9B%B8%E9%A4%A8" target="_blank" rel="noopener noreferrer">バベルの図書館（Wikipedia）</a></li>
+    </ul>
+
+    <div class="categories">
+      <b>カテゴリ</b>：
+      <span class="cat-tag">計算不可能な巨大数</span>
+      <span class="cat-tag">数理論理学</span>
+      <span class="cat-tag">巨大基数</span>
+      <span class="cat-tag">一階述語論理</span>
+    </div>
+  </main>
+
+  <footer class="wiki-footer">
+    &copy; 2026 終わりの始まりの終わり — 巨大数図書館数の定義ページ
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('tocToggle');
+      const list = document.getElementById('tocList');
+      if (!toggle || !list) return;
+
+      toggle.addEventListener('click', function () {
+        const hidden = list.style.display === 'none';
+        list.style.display = hidden ? 'block' : 'none';
+        toggle.textContent = hidden ? '[非表示]' : '[表示]';
+      });
+    })();
+  </script>
+</body>
+</html>
