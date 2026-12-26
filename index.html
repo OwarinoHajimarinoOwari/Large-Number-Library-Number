@@ -324,13 +324,26 @@
       overflow: hidden;
     }
 
-    /* 比較表 */
+    /* 横スクロール対応テーブルラッパー */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+    }
+
+    /* 比較表（Wiki標準体裁） */
     table.wikitable {
       width: 100%;
       border-collapse: collapse;
       margin: 14px 0 20px;
-      font-size: 13.5px;
+      font-size: 13px;
+      line-height: 1.55;
       background-color: #fff;
+    }
+
+    .table-scroll table.wikitable {
+      margin: 0;
+      min-width: 680px;
     }
 
     table.wikitable th,
@@ -344,6 +357,12 @@
     table.wikitable th {
       background-color: var(--bg-header-accent);
       font-weight: 700;
+      white-space: nowrap;
+    }
+
+    table.wikitable td.col-center {
+      text-align: center;
+      white-space: nowrap;
     }
 
     /* カテゴリ枠 */
@@ -431,7 +450,7 @@
         </tr>
         <tr>
           <th>基盤公理</th>
-          <td>$\mathrm{ZFC} + \text{順序型 }\varepsilon_0+2\text{ の超コンパクト基数列}$<br><span style="font-size:11.5px; color:#54595d;">（※強到達不能基数版も併記）</span></td>
+          <td>$\mathrm{ZFC} + V=L + \text{順序型 }\varepsilon_0+2\text{ の強到達不能基数列}$<br><span style="font-size:11.5px; color:#54595d;">（※他の基数・宇宙による変種は<a href="#sec-4-1">4.1節</a>を参照）</span></td>
         </tr>
         <tr>
           <th>値</th>
@@ -471,23 +490,20 @@
     <div class="prelude-box">
       <div class="prelude-title">――「なんだ、結局“公理が強いから大きいだけ”でしょ？」と思った人へ</div>
       <p>
-        ここまで読んで基盤公理の欄だけ見て、「超コンパクト基数を盛ってるだけじゃん」「公理を剥がしたら大したことないんでしょ」と引き返そうとしたなら、少しだけ待ってほしい。
+        基盤公理だけを眺めて、「巨大な基数を盛ればいくらでも大きくできるじゃん」と思ったなら、少しだけ待ってほしい。
       </p>
       <p>
-        確かに本体は超コンパクト基数列を前提にしているし、$V=L$ の土俵に下ろして<b>強到達不能基数版</b>に弱体化させれば、評価宇宙の置き場所の差だけで月絶天葬数に負けるのも隠すつもりはない（<a href="#comparison">4節の比較表</a>を参照）。
+        本ページでは、公理を過度に盛らないよう、定義の仕組みがそのまま成立する最小限の前提――<b>$\mathrm{ZFC}+V=L+\text{順序型 }\varepsilon_0+2\text{ の強到達不能基数列}$</b>――を本体に据えている。この前提では、評価宇宙の置き場所の差により月絶天葬数を下回ることも隠すつもりはない（<a href="#comparison">4節</a>・<a href="#sec-4-1">4.1節</a>を参照）。
       </p>
       <p>
         なお、あらかじめ断っておくと、<b>月絶天葬数とはそもそも研究の方向性が違う。</b>月絶天葬数は、追加記号を一切使わない純粋な $\{\in, =\}$ 言語と単一モデル $(V_{\kappa+1})^L$ という<b>極限のシンプルさ</b>を保ったまま、Lean 4 による部分形式化まで用いて<b>巨大数庭園数を厳密に超えること</b>を目指した作品である。一方、この巨大数図書館数は、厳密な形式検証よりも<b>定義の仕組み・機関そのものの火力</b>を突き詰める方向に振っている。
       </p>
-      <p>
-        <b>だからこそ、「仕組みそのものが公理頼み」と高を括るのは早い。</b>
-      </p>
       <ul>
-        <li><b>強到達不能基数版まで落としても</b>、第0期で $L_1(B) \ggg 10^{100}$ を作った直後から $\mathrm{Or}_0$ で $U(\varepsilon_0)$ の真理判定を丸ごと叩けるため、巨大数庭園数（修復版・候補解釈 $I$）は公理を盛らずともそのまま上回る。</li>
-        <li><b>仮に月絶天葬数とまったく同じトップ宇宙 $\mathcal{M}$ を第0期に載せて「純粋な機関の火力」だけで殴り合わせた場合</b>：固定10回反復の巨大数庭園数や、同一言語・同一真理述語のまま $F(10^{100})$ 回だけ回す月絶天葬数に対し、この図書館は $\varepsilon_0$ からの多重集合カウントダウンが続く限り、<b>毎段階ごとに直前段階の真理述語を丸ごと引くオラクル $\mathrm{Or}_j$（実質的なジャンプの積み上げ）と、直前総和の長さ1定数 $\mathrm{Sum}_j$ を動的に追加し続ける</b>。</li>
+        <li>この<b>最小限の強到達不能基数版</b>であっても、第0期で $L_1(B) \ggg 10^{100}$ を作った直後から $\mathrm{Or}_0$ で $U(\varepsilon_0)$ の真理判定を丸ごと叩けるため、巨大数庭園数（修復版・候補解釈 $I$）は公理を盛らずともそのまま上回る。</li>
+        <li><b>仮に月絶天葬数とまったく同じトップ宇宙 $\mathcal{M}$ を第0期に載せて「純粋な機関の火力」だけで比べた場合</b>：固定10回反復の巨大数庭園数や、同一言語・同一真理述語のまま $F(10^{100})$ 回だけ回す月絶天葬数に対し、この図書館は $\varepsilon_0$ からの多重集合カウントダウンが続く限り、<b>毎段階ごとに直前段階の真理述語を丸ごと引くオラクル $\mathrm{Or}_j$（実質的なジャンプの積み上げ）と、各段階の回収総和の長さ1定数 $\mathrm{Sum}_j$ を動的に追加し続ける</b>。</li>
       </ul>
       <p>
-        このページに置かれているのは、ただ「強い公理を1回だけ借りました」という置物ではない。<b>下位宇宙へ降りるたびに過去の最高宇宙の真理述語を抱え込み、停止が保証されたままジャンプが連鎖していく機関</b>である。――それでもまだ「公理が強いだけ」だと言うなら、ぜひ2節から先の定義を最後まで読んでみてほしい。
+        ここに置かれているのは、ただ「強い公理を1回だけ借りました」という置物ではない。<b>下位宇宙へ降りるたびに過去の最高宇宙の真理述語を抱え込み、停止が保証されたままジャンプが連鎖していく機関</b>である。――それでもまだ「公理が強いだけ」だと言うなら、ぜひ2節から先の定義を最後まで読んでみてほしい。
       </p>
     </div>
 
@@ -518,7 +534,12 @@
             <li><a href="#sec-3-4"><span class="toc-number">3.4</span> 停止性の直感的理解</a></li>
           </ul>
         </li>
-        <li><a href="#comparison"><span class="toc-number">4</span> 大きさ・既存巨大数との比較</a></li>
+        <li>
+          <a href="#comparison"><span class="toc-number">4</span> 大きさ・既存巨大数との比較</a>
+          <ul>
+            <li><a href="#sec-4-1"><span class="toc-number">4.1</span> 公理系・宇宙を変更した場合の比較</a></li>
+          </ul>
+        </li>
         <li><a href="#sec-related"><span class="toc-number">5</span> 関連項目</a></li>
       </ul>
     </nav>
@@ -532,9 +553,9 @@
       設計にあたっては、自己言及的パラドックスやモデル解釈の曖昧さを徹底して避けるため、以下の4点を軸に組んだ。
     </p>
     <ul>
-      <li><b>最小基数列による宇宙の固定</b>：各 $\alpha \le \varepsilon_0$ に対し、超コンパクト基数（または強到達不能基数）の狭義単調増加列の最小元 $\kappa_\alpha$ をとることで、宇宙 $U(\alpha) := V_{\kappa_\alpha}$ を一意に固定している。</li>
+      <li><b>最小基数列と $V=L$ による宇宙の固定</b>：構成可能宇宙 $L$ において、各 $\alpha \le \varepsilon_0$ に対し強到達不能基数の狭義単調増加列の最小元 $\kappa_\alpha$ をとることで、宇宙 $U(\alpha) := V_{\kappa_\alpha} = L_{\kappa_\alpha}$ を一意に固定している。</li>
       <li><b>超限再帰による充足定義</b>：対象言語の内部公理で Henkin 定数などを置くのではなく、辞書式順序 $(k, \alpha_{\mathrm{cap}}, \mathrm{depth}(\varphi))$ に関する超限再帰 $\mathrm{Eval}$ によって外部から厳密に意味論を与えている。</li>
-      <li><b>段階的な定数・オラクル拡張</b>：各段階 $k$ を終えるごとに、直前までの自然数の総和 $T_j$ を表す長さ1の定数記号 $\mathrm{Sum}_j$ と、直前までの真理関数を呼び出すオラクル述語記号 $\mathrm{Or}_j$ をアルファベットに追加している。</li>
+      <li><b>段階的な定数・オラクル拡張</b>：各段階 $j$ を終えるごとに、第 $j$ 期で回収された自然数の総和 $T_j$ を表す長さ1の定数記号 $\mathrm{Sum}_j$ と、第 $j$ 期の真理関数を呼び出すオラクル述語記号 $\mathrm{Or}_j$ をアルファベットに追加している。</li>
       <li><b>多重集合順序による確実な停止性</b>：回収された順序数のうち現在の宇宙指数 $\alpha_k$ 未満のものを多重集合 $M_k$ に追加し、常に最小元 $\min(M_k)$ を取り出して処理することで、$\varepsilon_0 + 1$ 上の整礎的な多重集合順序に従って必ず有限段階で終了するようにした。</li>
     </ul>
 
@@ -543,18 +564,18 @@
 
     <h3 id="sec-2-1">2.1 公理系と宇宙の階層</h3>
     <p>
-      基盤公理系を $\mathrm{ZFC} + \text{「順序型 } \varepsilon_0 + 2 \text{ の超コンパクト基数の狭義単調増加列が存在する」}$ とする。各順序数 $\alpha \le \varepsilon_0 + 1$ に対し、超コンパクト基数の列を
+      基盤公理系を $\mathrm{ZFC} + V=L + \text{「順序型 } \varepsilon_0 + 2 \text{ の強到達不能基数の狭義単調増加列が存在する」}$ とする。各順序数 $\alpha \le \varepsilon_0 + 1$ に対し、強到達不能基数の列を
     </p>
-    $$\kappa_\alpha := \min\bigl\{\kappa \in \mathrm{Ord} \;\big|\; \kappa \text{ は超コンパクト基数であり、かつ } \forall \beta \lt \alpha\,(\kappa_\beta \lt \kappa)\bigr\}$$
+    $$\kappa_\alpha := \min\bigl\{\kappa \in \mathrm{Ord} \;\big|\; \kappa \text{ は強到達不能基数であり、かつ } \forall \beta \lt \alpha\,(\kappa_\beta \lt \kappa)\bigr\}$$
     <p>
       と一意に定め、各 $\alpha \le \varepsilon_0$ に対して第 $\alpha$ 宇宙を
     </p>
     $$U(\alpha) := V_{\kappa_\alpha}$$
     <p>
-      とおく。各 $U(\alpha)$ は $\mathrm{ZFC}$ の推移的モデルであり、$\beta \lt \alpha$ ならば $U(\beta) \in U(\alpha)$ かつ $U(\beta) \subset U(\alpha)$ を満たす。また、以下の手続きに現れる各段階の真理関数はすべて $U(\varepsilon_0 + 1)$ 内の集合として存在する。
+      とおく（$V=L$ の下で $V_{\kappa_\alpha} = L_{\kappa_\alpha}$）。各 $U(\alpha)$ は $\mathrm{ZFC}$ の推移的モデルであり、$\omega \subset U(0)$、$\varepsilon_0 \lt \kappa_0$、および $\beta \lt \alpha \implies U(\beta) \in U(\alpha) \land U(\beta) \subset U(\alpha)$ を満たす。また、以下の手続きに現れる各段階の真理関数および $\mathrm{Eval}$ のグラフ全体はすべて $U(\varepsilon_0 + 1)$ 内の集合として存在する。
     </p>
     <div class="note-box">
-      <b>注</b>：強到達不能基数版として定義する場合は、上の「超コンパクト基数」を「強到達不能基数」に置換する。
+      <b>注（基数・宇宙の差し替え）</b>：本定義の仕組み（$\mathrm{Eval}$・$\mathrm{UnivSat}$・$\mathrm{Oracle}_j$・$\mathrm{Sum}_j$・多重集合順序）自体は特定の巨大基数固有の性質（初等埋め込みや微細超フィルターなど）を使用していない。強到達不能基数をマーロ基数・弱コンパクト基数・可測基数・超コンパクト基数などへ置換した変種（$V=L$ と両立しない基数の場合は $V=L$ を外して $V$ 上で評価する）、および単一のトップ宇宙 $\mathcal{M}$ を第0期に据える変種については<a href="#sec-4-1">4.1節</a>を参照。
     </div>
 
     <h3 id="sec-2-2">2.2 アルファベットと構文（本）</h3>
@@ -656,7 +677,7 @@
       </li>
     </ol>
     <p>
-      各段階 $k$ で $M_{k+1}(n)$ は有限多重集合 $M_k(n)$ の元 $\alpha_k(n)$ を1個削除し、すべて $\alpha_k(n)$ 未満の有限個の順序数集合 $O_k(n)$ に置き換えて得られるため、Dershowitz–Manna の多重集合順序 $\lt_{\mathrm{mul}}$ に関して厳密に $M_{k+1}(n) \lt_{\mathrm{mul}} M_k(n)$ が成立する（元を降順に並べてとる順序数和 $\sum \omega^\beta$、あるいは自然和 $\bigoplus_{\beta \in M} \omega^\beta \lt \omega^{\varepsilon_0 + 1} = \varepsilon_0 \cdot \omega$ への写像による厳密降下）。ゆえに整礎性より $M_{k^*(n)}(n) = \emptyset$ となる最小の有限段階 $k^*(n) \in \omega$ が一意に存在する。
+      各段階 $k$ で $M_{k+1}(n)$ は有限多重集合 $M_k(n)$ の元 $\alpha_k(n)$ を1個削除し、すべて $\alpha_k(n)$ 未満の有限個の順序数集合 $O_k(n)$ に置き換えて得られるため、Dershowitz–Manna の多重集合順序 $\lt_{\mathrm{mul}}$ に関して厳密に $M_{k+1}(n) \lt_{\mathrm{mul}} M_k(n)$ が成立する（元を降順に並べてとる順序数和 $\sum \omega^\beta$、あるいは自然和 $\Phi(M) := \bigoplus_{\beta \in M} \omega^\beta$ への写像により厳密降下し、初期値は $\Phi(M_0(n)) = \omega^{\varepsilon_0} = \varepsilon_0$ であるため、すべての $k \ge 1$ で $\Phi(M_k(n)) \lt \varepsilon_0$ が成り立つ）。ゆえに整礎性より $M_{k^*(n)}(n) = \emptyset$ となる最小の有限段階 $k^*(n) \in \omega$ が一意に存在する。
     </p>
     <p>
       このとき、<b>巨大数図書館関数</b> $\mathcal{L}: \mathbb{Z}_{\ge 1} \to \mathbb{Z}_{\ge 1}$ を
@@ -689,11 +710,11 @@
 
     <h3 id="sec-3-2">3.2 小さな例と一意指示</h3>
     <p>
-      第 $k=0$ 期では $\mathrm{Sum}_j, \mathrm{Or}_j$ が存在しないため、自由変数 $x_0 = \mathrm{ghj}$ について対象を一意に指示する最短クラスの論理式は、空集合 $\emptyset = 0$ を表す長さ12の文字列
+      第 $k=0$ 期では $\mathrm{Sum}_j, \mathrm{Or}_j$ が存在しないため、自由変数 $x_0 = \mathrm{ghj}$ について対象を一意に指示する最短の論理式は、空集合 $\emptyset = 0$ を表す長さ12の文字列
     </p>
     $$\mathrm{acgijdgijghj} \quad \bigl(\neg \exists x_1\,(x_1 \in x_0)\bigr)$$
     <p>
-      の付近に現れる。したがって $1 \le n \le 11$ では $D_0(n) = \emptyset$ となり、$\mathcal{L}(n) = n$ である。
+      である（長さ11以下の適格な論理式のうち $\mathrm{FV}(\varphi)=\{0\}$ を満たすものは単元集合を定められない）。したがって $1 \le n \le 11$ では $D_0(n) = \emptyset$ となり、$\mathcal{L}(n) = n$ である。
     </p>
 
     <h3 id="sec-3-3">3.3 内部真理述語とオラクルの動的追加</h3>
@@ -702,7 +723,8 @@
     </p>
     <ul>
       <li><b>$\mathrm{UnivSat}$</b>：現在の宇宙指数 $\alpha_{\mathrm{cap}}$ 未満の任意の書庫 $\beta$ に対する充足関係を言語内で照会できる。</li>
-      <li><b>$\mathrm{Oracle}_j$ と $\mathrm{Sum}_j$</b>：多重集合から最小元 $\alpha_k = \min(M_k)$ を取り出すルールにした結果、第1期以降は第0期（$\alpha_0 = \varepsilon_0$）より小さな宇宙 $U(\alpha_k)$ にいったん降りることになる。そこで $\mathrm{Or}_j$ をアルファベットに追加することで、<b>下位宇宙のサンドボックス内にいながら、過去の最高宇宙 $U(\varepsilon_0)$ をはじめとする全過去段階の真理判定を呼び出せる</b>ようにした。さらに $\mathrm{Sum}_{k-1}$ によって直前段階までの総和を長さ1の定数として参照でき、$\mathrm{Or}_j$ の引数にコード列を表す変数を渡せるため、わずかな文字数で「前の全オラクルと $\mathrm{Sum}_{k-1}$ を用いた対角化」が書けるようになっている。</li>
+      <li><b>$\mathrm{Oracle}_j$ と $\mathrm{Sum}_j$</b>：多重集合から最小元 $\alpha_k = \min(M_k)$ を取り出すルールにした結果、第1期以降は第0期（$\alpha_0 = \varepsilon_0$）より小さな宇宙 $U(\alpha_k)$ にいったん降りることになる。そこで $\mathrm{Or}_j$ をアルファベットに追加することで、<b>下位宇宙のサンドボックス内にいながら、過去の最高宇宙 $U(\varepsilon_0)$ をはじめとする全過去段階の真理判定を呼び出せる</b>ようにした。さらに $\mathrm{Sum}_{k-1}$ によって直前段階（第 $k-1$ 期）で回収された自然数の総和 $T_{k-1}$ を長さ1の定数として参照でき（累積上限は $L_k = L_{k-1} + T_{k-1}$）、$\mathrm{Or}_j$ の引数にコード列を表す変数を渡せるため、わずかな文字数で「前の全オラクルと $\mathrm{Sum}_{k-1}$ を用いた対角化」が書けるようになっている。</li>
+      <li><b>$\mathrm{Oracle}_j$ の引数範囲</b>：$\alpha_k \lt \alpha_j$ の段階 $k$ から $\mathrm{Oracle}_j(t_1, t_2)$ を呼ぶ際、付値 $s' = \mathrm{val}_s(t_2)$ は現在の宇宙 $U(\alpha_k)$ 内に存在する有限部分関数に限られる（$U(\alpha_j) \setminus U(\alpha_k)$ の元を直接パラメータとして渡すことはできない）。しかし $\omega \subset U(0)$、$V_\omega \subset U(0)$、および $\varepsilon_0 \lt \kappa_0$ より、<b>すべての閉論理式（$s' = \emptyset$）、自然数、論理式コード列、$\varepsilon_0$ 以下の順序数はどの段階 $k$ の宇宙にも属している</b>ため、真理述語ジャンプや対角化、$\mathrm{LNGN}_I$・$N_{\mathrm{Moon}}$ の呼び出しには完全に十分である。</li>
     </ul>
 
     <h3 id="sec-3-4">3.4 停止性の直感的理解</h3>
@@ -713,7 +735,7 @@
     <!-- 4. 大きさ・比較 -->
     <h2 id="comparison">4 大きさ・既存巨大数との比較</h2>
     <p>
-      初期値 $B = 1{,}312{,}000$ では、第 $k=0$ 期の時点ですでに $\varepsilon_0$ 番目の超コンパクト基数の宇宙 $U(\varepsilon_0) = V_{\kappa_{\varepsilon_0}}$ 上で $\mathrm{UnivSat}$ 付きの長さ $1{,}312{,}000$ 以下の全論理式が評価される。その後、さらに多重集合順序に基づく $k^*(B)$ 段階の反復と $\mathrm{Sum}_j, \mathrm{Or}_j$ の追加がインクリメンタルに連鎖していくため、通常の急増加関数 $f_{\varepsilon_0}$ や静的な有限回反復による構成を大きく上回る。
+      初期値 $B = 1{,}312{,}000$ では、第 $k=0$ 期の時点で $\varepsilon_0$ 番目の強到達不能基数の宇宙 $U(\varepsilon_0) = V_{\kappa_{\varepsilon_0}}$ 上で $\mathrm{UnivSat}$ 付きの長さ $1{,}312{,}000$ 以下の全論理式が評価される。その後、多重集合順序に基づく $k^*(B)$ 段階の反復と $\mathrm{Sum}_j, \mathrm{Or}_j$ の追加が連鎖するため、通常の急増加関数 $f_{\varepsilon_0}$ や静的な有限回反復による構成を大きく上回る。
     </p>
 
     <table class="wikitable">
@@ -721,27 +743,107 @@
         <tr>
           <th>比較対象</th>
           <th>基盤構造・言語</th>
-          <th>巨大数図書館数との比較（概要）</th>
+          <th>巨大数図書館数（本体）との比較</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><b><a href="https://googology.fandom.com/ja/wiki/%E3%83%A9%E3%83%A8%E6%95%B0" target="_blank" rel="noopener noreferrer">ラヨ数</a></b></td>
+          <td><a href="https://googology.fandom.com/ja/wiki/%E3%83%A9%E3%83%A8%E6%95%B0" target="_blank" rel="noopener noreferrer">ラヨ数</a></td>
           <td>1階集合論（FOST・$10^{100}$ 記号未満）</td>
-          <td>標準的な $\mathrm{ZFC}$（巨大基数なし）モデル上の解釈と比較した場合、$U(\varepsilon_0)$ の規模・文字数 $B$・反復構造によりこちらが大きく上回る。<br><span style="font-size:11.5px; color:#54595d;">（※原定義は宇宙 $V$ 全体を対象としており、もし同じ「超コンパクト基数列を持つ宇宙 $V$」の上で $\mathrm{Rayo}(10^{100})$ を評価した場合は、本定義自体が $10^{100}$ 記号未満で記述できるため値が逆転する。）</span></td>
+          <td>巨大基数を持たない標準的な推移的 $\mathrm{ZFC}$ モデル（例：$L$ 内で到達不能基数を持たない任意の推移モデル $L_\gamma \subseteq U(0)$）上の解釈に対しては上回る。一方、同じ強到達不能基数列を持つ宇宙 $L$（または $V$）全体の上で $\mathrm{Rayo}(10^{100})$ を評価した場合は、本定義自体が $10^{100}$ 記号未満で記述できるため下回る。</td>
         </tr>
         <tr>
-          <td><b><a href="https://googology.fandom.com/ja/wiki/%E5%B7%A8%E5%A4%A7%E6%95%B0%E5%BA%AD%E5%9C%92%E6%95%B0" target="_blank" rel="noopener noreferrer">巨大数庭園数（LNGN）</a></b><br><span style="font-size:11.5px; color:#54595d;">※標準想定解釈・修復版</span></td>
-          <td>$L=\{\in, U\}$ 上の公理系 $T$ と $f^{10}(10\uparrow^{10}10)$</td>
-          <td>庭園数で指摘されていた Henkin 矛盾やモデル未固定の問題を解消する形で設計した。超コンパクト基数版はもちろん、強到達不能基数版でも第0期および超限段階反復により上回ると見込まれる。</td>
+          <td><a href="https://googology.fandom.com/ja/wiki/%E5%B7%A8%E5%A4%A7%E6%95%B0%E5%BA%AD%E5%9C%92%E6%95%B0" target="_blank" rel="noopener noreferrer">巨大数庭園数</a>（LNGN）</td>
+          <td>$L=\{\in, U\}$ 上の公理系 $T$ と $f^{10}(10\uparrow^{10}10)$（修復版・候補解釈 $I$）</td>
+          <td>同じ $L$ の強到達不能基数列の下では $\kappa_\alpha = \lambda_\alpha$ となり、$\lambda^* = \sup_{\beta \lt \varepsilon_0}\lambda_\beta$ に対して $\lambda^* + \omega \lt \kappa_{\varepsilon_0}$ が成り立つため、$\mathrm{LNGN}_I$ の全証人が $U(\varepsilon_0)$ 内に収まる。第0期により $L_1(B) \ggg 10^{100}$ となり、第1期の $\mathrm{Or}_0$ から $U(\varepsilon_0)$ の真理判定を参照できるため上回る。</td>
         </tr>
         <tr>
-          <td><b><a href="https://github.com/ninnjinn008/moon_destroyer_number" target="_blank" rel="noopener noreferrer">月絶天葬数（$N_{\mathrm{Moon}}$）</a></b></td>
-          <td>$L$ の最小マーロ基数 $\kappa$ 上の $(V_{\kappa+1})^L$（純粋 $\in$-論理式）</td>
-          <td><b>超コンパクト基数版</b>では最小超コンパクト基数 $\kappa_0$ の内部に $(V_{\kappa+1})^L$ が収まるためこちらが上回る。一方、<b>強到達不能基数版</b>では公理の強さが逆転するため、$V=L$ 下では月絶天葬数の方が大きくなる。</td>
+          <td><a href="https://github.com/ninnjinn008/moon_destroyer_number" target="_blank" rel="noopener noreferrer">月絶天葬数</a>（$N_{\mathrm{Moon}}$）</td>
+          <td>$L$ の最小マーロ基数 $\kappa^L$ 上の $(V_{\kappa^L+1})^L$（純粋 $\in$-論理式）</td>
+          <td>本体（強到達不能基数列・$V=L$）では $\sup_{\alpha\le\varepsilon_0+1}\kappa_\alpha \lt \kappa^L$ より全体が $(V_{\kappa^L})^L \subset \mathcal{M}$ 内に収まるため下回る。マーロ基数列以上の拡張版や同一トップ宇宙変種では上回る（4.1節）。</td>
         </tr>
       </tbody>
     </table>
+
+    <h3 id="sec-4-1">4.1 公理系・宇宙を変更した場合の比較</h3>
+    <p>
+      2.1節の注記の通り、巨大数図書館数の定義機構は基盤となる巨大基数や評価宇宙を差し替えてもそのまま動作する。各設定における巨大数庭園数（修復版 $T'_{\mathrm{LNGN}}$・候補解釈 $I$、値 $\mathrm{LNGN}_I$）および月絶天葬数（原定義、値 $N_{\mathrm{Moon}}$）との大小関係は以下の通りである。
+    </p>
+
+    <div class="table-scroll">
+      <table class="wikitable">
+        <thead>
+          <tr>
+            <th>設定（公理・基数列）</th>
+            <th>評価宇宙</th>
+            <th>対 巨大数庭園数（$I$）</th>
+            <th>対 月絶天葬数</th>
+            <th>備考</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>強到達不能基数列（本体）</td>
+            <td class="col-center">$L$</td>
+            <td class="col-center">$\gt \mathrm{LNGN}_I$</td>
+            <td class="col-center">$\lt N_{\mathrm{Moon}}$</td>
+            <td>順序型 $\varepsilon_0 + 2$。本定義が成立する最小限の公理。</td>
+          </tr>
+          <tr>
+            <td>強到達不能基数列</td>
+            <td class="col-center">$V$</td>
+            <td class="col-center">$\gt \mathrm{LNGN}_I$</td>
+            <td class="col-center">$V$ に依存</td>
+            <td>順序型 $\varepsilon_0 + 2$。$V \neq L$ の場合、$\kappa_{\varepsilon_0}$ と $\kappa^L$ の大小が宇宙の構成に依存する。</td>
+          </tr>
+          <tr>
+            <td>同一トップ宇宙変種</td>
+            <td class="col-center">$L$</td>
+            <td class="col-center">$\gt \mathrm{LNGN}_I$</td>
+            <td class="col-center">$\gt N_{\mathrm{Moon}}$</td>
+            <td>$\mathrm{ZFC}+V=L+\text{マーロ基数1個}$。$U(\varepsilon_0) := (V_{\kappa^L+1})^L$、$U(\beta) := (V_{\lambda_\beta})^L$（$\beta \lt \varepsilon_0$）と置いた場合（真理関数は $V_{\kappa^L+\omega}^L$ に配置）。</td>
+          </tr>
+          <tr>
+            <td>マーロ基数列</td>
+            <td class="col-center">$V$ / $L$</td>
+            <td class="col-center">$\gt \mathrm{LNGN}_I$</td>
+            <td class="col-center">$\gt N_{\mathrm{Moon}}$</td>
+            <td>順序型 $\varepsilon_0 + 2$。$\kappa^L \le \kappa_0 \lt \kappa_1$ より $(V_{\kappa^L+1})^L \in U(1)$。無矛盾性の強さはマーロ基数1個より真に強い。</td>
+          </tr>
+          <tr>
+            <td>弱コンパクト基数列</td>
+            <td class="col-center">$V$ / $L$</td>
+            <td class="col-center">$\gt \mathrm{LNGN}_I$</td>
+            <td class="col-center">$\gt N_{\mathrm{Moon}}$</td>
+            <td>順序型 $\varepsilon_0 + 2$。$\kappa^L \lt \kappa_0$ より $(V_{\kappa^L+1})^L \in U(0)$。$V=L$ と両立。</td>
+          </tr>
+          <tr>
+            <td>可測基数列</td>
+            <td class="col-center">$V$</td>
+            <td class="col-center">$\gt \mathrm{LNGN}_I$</td>
+            <td class="col-center">$\gt N_{\mathrm{Moon}}$</td>
+            <td>順序型 $\varepsilon_0 + 2$。Scott の定理により $V=L$ とは両立しない。</td>
+          </tr>
+          <tr>
+            <td>超コンパクト基数列</td>
+            <td class="col-center">$V$</td>
+            <td class="col-center">$\gt \mathrm{LNGN}_I$</td>
+            <td class="col-center">$\gt N_{\mathrm{Moon}}$</td>
+            <td>順序型 $\varepsilon_0 + 2$。$V=L$ とは両立しない。初期設計版（本定義の機構自体は超コンパクト性に依存しない）。</td>
+          </tr>
+          <tr>
+            <td>拡張可能・huge・$I_0$ 基数列等</td>
+            <td class="col-center">$V$</td>
+            <td class="col-center">$\gt \mathrm{LNGN}_I$</td>
+            <td class="col-center">$\gt N_{\mathrm{Moon}}$</td>
+            <td>順序型 $\varepsilon_0 + 2$。$V=L$ とは両立しない。さらに強い公理へ差し替えても定義機構はそのまま動作する。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      ※いずれの設定においても、巨大基数を持たない標準的な推移的 $\mathrm{ZFC}$ モデル（例：$L_\gamma \subseteq U(0)$）上のラヨ数を上回る一方、各設定自身と同一の宇宙全体で評価した $\mathrm{Rayo}(10^{100})$ には下回る。また、同一トップ宇宙変種では階数 $\kappa^L$ の元を含む付値 $s'$ 自体の階数が $\kappa^L + 3$ となり $U(\varepsilon_0) = (V_{\kappa^L+1})^L$ には属さないが、$\mathrm{Eval}$ は外部（$V_{\kappa^L+\omega}^L$）で定義され、`UnivSat`（$\beta \lt \varepsilon_0$）および `Oracle_0`（$s' \in U(\alpha_k) \subset V_{\kappa^L}^L$）で扱う付値はすべて $V_{\kappa^L}^L$ 内に収まるため破綻しない。
+    </p>
 
     <!-- 5. 関連項目 -->
     <h2 id="sec-related">5 関連項目</h2>
@@ -750,7 +852,7 @@
       <li><a href="https://googology.fandom.com/ja/wiki/%E5%B7%A8%E5%A4%A7%E6%95%B0%E5%BA%AD%E5%9C%92%E6%95%B0" target="_blank" rel="noopener noreferrer">巨大数庭園数</a></li>
       <li><a href="https://googology.fandom.com/ja/wiki/%E3%83%A9%E3%83%A8%E6%95%B0" target="_blank" rel="noopener noreferrer">ラヨ数</a></li>
       <li><a href="https://github.com/ninnjinn008/moon_destroyer_number" target="_blank" rel="noopener noreferrer">月絶天葬数（GitHub）</a></li>
-      <li><a href="https://ja.wikipedia.org/wiki/%E8%B6%85%E3%82%B3%E3%83%B3%E3%83%91%E3%82%AF%E3%83%88%E5%9F%BA%E6%95%B0" target="_blank" rel="noopener noreferrer">超コンパクト基数</a> / <a href="https://ja.wikipedia.org/wiki/%E5%88%B0%E9%81%94%E4%B8%8D%E8%83%BD%E5%9F%BA%E6%95%B0" target="_blank" rel="noopener noreferrer">到達不能基数（Wikipedia）</a></li>
+      <li><a href="https://ja.wikipedia.org/wiki/%E5%88%B0%E9%81%94%E4%B8%8D%E8%83%BD%E5%9F%BA%E6%95%B0" target="_blank" rel="noopener noreferrer">到達不能基数</a> / <a href="https://ja.wikipedia.org/wiki/%E8%B6%85%E3%82%B3%E3%83%B3%E3%83%91%E3%82%AF%E3%83%88%E5%9F%BA%E6%95%B0" target="_blank" rel="noopener noreferrer">超コンパクト基数（Wikipedia）</a></li>
       <li><a href="https://ja.wikipedia.org/wiki/%E3%83%9D%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89%E8%A8%98%E6%B3%95" target="_blank" rel="noopener noreferrer">ポーランド記法（Wikipedia）</a></li>
       <li><a href="https://ja.wikipedia.org/wiki/%E3%83%90%E3%83%99%E3%83%AB%E3%81%AE%E5%9B%B3%E6%9B%B8%E9%A4%A8" target="_blank" rel="noopener noreferrer">バベルの図書館（Wikipedia）</a></li>
     </ul>
